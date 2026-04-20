@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Scroll Awaits You...</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at center, #2a1810 0%, #0d0604 100%);
+    font-family: 'Georgia', serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* ====== SEALED SCROLL ====== */
+  .sealed {
+    cursor: pointer;
+    text-align: center;
+    animation: float 3s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .sealed:hover { transform: scale(1.05); }
+  .sealed.hide { display: none; }
+
+  .sealed-scroll {
+    width: 120px;
+    height: 180px;
+    margin: 0 auto 20px;
+    background: linear-gradient(90deg, #8b6f47 0%, #d4b483 20%, #f4e4bc 50%, #d4b483 80%, #8b6f47 100%);
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 20px rgba(139,111,71,0.4);
+    position: relative;
+  }
+  .sealed-scroll::before,
+  .sealed-scroll::after {
+    content: '';
+    position: absolute;
+    left: -8px; right: -8px;
+    height: 16px;
+    background: linear-gradient(90deg, #3d2817 0%, #6b4423 50%, #3d2817 100%);
+    border-radius: 3px;
+  }
+  .sealed-scroll::before { top: -4px; }
+  .sealed-scroll::after { bottom: -4px; }
+
+  .wax-seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; height: 60px;
+    background: radial-gradient(circle at 35% 35%, #c8372d, #8b1a1a 60%, #4a0e0e 100%);
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5), inset -4px -4px 8px rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #f4e4bc;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+  }
+
+  .sealed-text {
+    color: #d4b483;
+    font-size: 18px;
+    font-style: italic;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    letter-spacing: 2px;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  /* ====== OPENED SCROLL ====== */
+  .scroll-container {
+    display: none;
+    max-width: 720px;
+    width: 100%;
+    animation: unroll 1.2s ease-out;
+  }
+  .scroll-container.open { display: block; }
+
+  @keyframes unroll {
+    0% { max-height: 0; opacity: 0; transform: scaleY(0.1); }
+    60% { opacity: 1; }
+    100% { max-height: 5000px; opacity: 1; transform: scaleY(1); }
+  }
+
+  .rod-top, .rod-bottom {
+    height: 28px;
+    background: linear-gradient(180deg, #2a1810 0%, #6b4423 25%, #8b6f47 50%, #6b4423 75%, #2a1810 100%);
+    border-radius: 6px;
+    margin: 0 -15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .rod-top::before, .rod-top::after,
+  .rod-bottom::before, .rod-bottom::after {
+    content: '';
+    position: absolute;
+    top: -4px; bottom: -4px;
+    width: 22px;
+    background: radial-gradient(ellipse, #8b6f47, #3d2817);
+    border-radius: 50%;
+  }
+  .rod-top::before, .rod-bottom::before { left: -10px; }
+  .rod-top::after, .rod-bottom::after { right: -10px; }
+
+  .parchment {
+    background:
+      radial-gradient(ellipse at top left, rgba(139,90,43,0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(139,90,43,0.25) 0%, transparent 50%),
+      radial-gradient(circle at 30% 70%, rgba(101,67,33,0.15) 0%, transparent 30%),
+      linear-gradient(180deg, #f4e4bc 0%, #e8d4a0 50%, #f4e4bc 100%);
+    padding: 50px 45px;
+    color: #3d2817;
+    box-shadow: inset 0 0 60px rgba(139,90,43,0.3), 0 0 30px rgba(0,0,0,0.4);
+    position: relative;
+  }
+
+  .ornament {
+    text-align: center;
+    font-size: 22px;
+    color: #8b1a1a;
+    margin: 8px 0;
+    letter-spacing: 8px;
+  }
+
+  .title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4a0e0e;
+    margin: 10px 0 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .greeting {
+    font-size: 26px;
+    font-style: italic;
+    text-align: center;
+    margin: 15px 0 25px;
+    color: #4a0e0e;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.75;
+    text-align: justify;
+    margin: 16px 0;
+    text-indent: 30px;
+  }
+
+  .big-letter {
+    font-weight: bold;
+    color: #8b1a1a;
+    font-size: 18px;
+  }
+  .urgency {
+    text-align: center;
+    font-weight: bold;
+    font-size: 19px;
+    color: #8b1a1a;
+    margin: 22px 0;
+    padding: 10px;
+    border-top: 2px double #8b1a1a;
+    border-bottom: 2px double #8b1a1a;
+    letter-spacing: 1px;
+  }
+
+  .directions {
+    background: rgba(139,90,43,0.12);
+    border: 1px dashed #6b4423;
+    padding: 14px 18px;
+    margin: 20px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .directions b { color: #4a0e0e; }
+
+  .signature-block {
+    text-align: right;
+    margin-top: 30px;
+    font-style: italic;
+    color: #4a0e0e;
+  }
+  .sig-name {
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Brush Script MT', cursive;
+    color: #8b1a1a;
+  }
+  .sig-title {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .fine-print {
+    font-size: 9px;
+    line-height: 1.4;
+    text-align: justify;
+    margin-top: 25px;
+    color: #5a3d1f;
+    border-top: 1px solid #8b6f47;
+    padding-top: 10px;
+    column-count: 2;
+    column-gap: 20px;
+  }
+
+  .close-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 10px 24px;
+    background: #4a0e0e;
+    color: #f4e4bc;
+    border: 2px solid #8b1a1a;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  .close-btn:hover { background: #8b1a1a; }
+
+  @media (max-width: 600px) {
+    .parchment { padding: 35px 22px; }
+    .greeting { font-size: 20px; }
+    .title { font-size: 16px; }
+    .body-text { font-size: 14px; text-indent: 18px; }
+    .urgency { font-size: 16px; }
+    .fine-print { column-count: 1; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- SEALED SCROLL -->
+  <div class="sealed" id="sealed" onclick="openScroll()">
+    <div class="sealed-scroll">
+      <div class="wax-seal">✜</div>
+    </div>
+    <div class="sealed-text">~ A Scroll Awaits ~<br><small>(tap to unroll)</small></div>
+  </div>
+
+  <!-- OPEN SCROLL -->
+  <div class="scroll-container" id="scroll">
+    <div class="rod-top"></div>
+    <div class="parchment">
+
+      <div class="ornament">✦ ✦ ✦</div>
+      <div class="title">By The Light of the Seven Suns!</div>
+
+      <div class="greeting">Greetingss, Most Valued Customer and Dearest Friend!!</div>
+      <p class="body-text">
+        It is with the most happiest of pleasures that we is delighted to inform youself that the
+        <span class="big-letter">G</span>reat,
+        <span class="big-letter">I</span>ncredible,
+        <span class="big-letter">V</span>ery-fantastic,
+        <span class="big-letter">E</span>xcellent,
+        <span class="big-letter">C</span>olossal,
+        <span class="big-letter">A</span>mazing,
+        <span class="big-letter">S</span>uper, and
+        <span class="big-letter">H</span>eavenly
+        Travelling Faire, Wondrous Souvenir Emporium &amp; Authentick Curse-Lifting Bazzar of the Sword Coast
+        shall be arriving in the fair and majestical city of <b>Waterdeep</b> for ONE DAY ONLY —
+        <b>Friday the 13th</b>!!!
+      </p>
+
+      <p class="body-text">
+        Our most esteemed and legally-distinct-from-actual-ship The Golden Oppurtunity shall be docking
+        only for a very small and modest window of time before she must sail on the tides to bless
+        another lucky town with our presences. Do not miss this chance which is like no other chance
+        you will ever get in your whole entire lifes!
+      </p>
+
+      <div class="urgency">
+        ⚠ YOU MUST ARRIVE BY 3 BELLS SHARPLY!! DO NOT BE LATE!! ⚠
+      </div>
+
+      <p class="body-text">
+        We is guaranteeing <b>ONE (1) FULLY LIFTED CURSE*</b> for every honoured guests! Our world-famous
+        Curse Lifter &mdash; certifyed by many kings and also one queen &mdash; shall be personally available
+        to relieves you of your terribly expensive and burdensome affliction.
+      </p>
+
+      <p class="body-text">
+        Your most generous donation of just <b>200 gold coins</b> (likely your entire life savings
+        &mdash; but worth it!!) shall be most gratefullly received at the welcome-plank. Snacks will
+        be available at reception*.
+      </p>
+      <!-- DIRECTIONS -->
+      <div class="directions">
+        <b>✦ DIRECTIONS ✦</b><br>
+        Make thine way to the fair city of <b>Waterdeep</b>, Jewel of the North. Proceed directly to the
+        <b>Dock Ward</b> and seeketh out <b>Pier Seventeen</b>, where the magnificent vessel
+        <b>The Golden Oppurtunity</b> shall be moored (look for the banners and the music and the very
+        excited man shouting)!<br><br>
+        <b>Travel is at thine own expensse.</b> Lodgings, meals, ferry-fares, toll-roads, boot-repairs,
+        horse-feed, and any wounds sustained en route are the sole responsibility of the honoured guest.
+      </div>
+
+      <!-- SIGNATURE -->
+      <div class="signature-block">
+        With the Warmest of Regards and Most Sincerely Yours in Prosperity,<br><br>
+        <span class="sig-name">Madam Esmerelda Goldhand-Truebargain</span><br>
+        <span class="sig-title">
+          Certifyed Curse Lifter &bull; Acquaintance of Kings &bull; Spiritual Advisor to the Stars<br>
+          Proprietress, The G.I.V.E. C.A.S.H. Travelling Faire &amp; Emporium<br>
+          "If it's cursed, we uncurse it. Probably."
+        </span>
+      </div>
+
+      <!-- FINE PRINT -->
+      <div class="fine-print">
+        *Terms &amp; Conditions: "Guaranteed" curse-lifting services are not guaranteed. Results may vary.
+        Results will vary. Madam Goldhand-Truebargain, her associates, her ship, her crew, her parrot,
+        and any affiliated persons accept no liability for curses not-lifted, partially-lifted, mostly-lifted,
+        or accidentally-worsened during the lifting procedure. Donation of 200gp is non-refundable under
+        any circumstances including but not limited to: the Curse Lifter being unavailable, the Curse
+        Lifter being asleep, the Curse Lifter being a different person than advertised, the Curse Lifter
+        being a cat, the ship having departed early, the ship never having existed, the event being cancelled,
+        the event being a scam (it is not a scam), divine intervention, acts of dragon, war, plague, famine,
+        locusts, the customer arriving on time, the customer arriving late, the customer arriving at all,
+        the weather being too nice, the weather being too mean, and/or the alignment of the moons.
+        "Snacks" refers to one (1) bowl of stale nuts which may or may not contain nuts. By attending the
+        Faire, the honoured guest waives all rights to legal recourse in this plane of existence and at
+        least two (2) adjacent planes. Additional fees may apply, including but not limited to: Entrance
+        Fee, Exit Fee, Curse Lifting Preparation Fee, Curse Lifting Post-Procedure Fee, Paperwork Fee,
+        Scroll Unrolling Fee, Parrot Tip, Gangplank Fee, Being-On-The-Boat Fee, Breathing Fee, and Gold
+        Handling Fee (15% of donation). By opening this scroll the honoured guest agrees to all terms,
+        including those not yet written. Not valid in Cormyr, Thay, or anywhere Madam Goldhand-Truebargain
+        is currently wanted by the authorities. Souvenirs sold separately. All sales final. No refunds,
+        no exchanges, no take-backsies, no do-overs. Void where prohibited. Void where permitted.
+        Just generally void.
+      </div>
+
+      <div class="ornament">✦ ✦ ✦</div>
+
+      <button class="close-btn" onclick="closeScroll()">Re-roll Scroll</button>
+
+    </div>
+    <div class="rod-bottom"></div>
+  </div>
+
+<script>
+  function openScroll() {
+    document.getElementById('sealed').classList.add('hide');
+    document.getElementById('scroll').classList.add('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function closeScroll() {
+    document.getElementById('scroll').classList.remove('open');
+    document.getElementById('sealed').classList.remove('hide');
+  }
+</script>
+
+</body>
+</html>
